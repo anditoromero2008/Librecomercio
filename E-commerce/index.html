@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Librecomercio - El Marketplace de Todos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Success Message -->
+    <div class="success-message" id="successMessage">
+        <i class="fas fa-check-circle"></i>
+        Producto agregado al carrito
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-store"></i>
+                Librecomercio
+            </a>
+            
+            <div class="search-container">
+                <input type="text" class="search-box" placeholder="Buscar productos, marcas, categorías...">
+                <button class="search-btn">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+            
+            <div class="header-actions">
+                <button class="cart-btn" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    Carrito
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <ul class="nav-list">
+                <li class="nav-item"><a href="#" class="active">Inicio</a></li>
+                <li class="nav-item"><a href="#productos">Productos</a></li>
+                <li class="nav-item"><a href="#categorias">Categorías</a></li>
+                <li class="nav-item"><a href="#ofertas">Ofertas</a></li>
+                <li class="nav-item"><a href="#contacto">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <h1>Compra y vende lo que quieras, ¡todo en un solo lugar!</h1>
+            <p>Encuentra miles de productos de tecnología, moda, hogar, belleza, juguetes y mucho más. ¡Bienvenido a Librecomercio!</p>
+            <a href="#productos" class="cta-btn">Explorar Productos</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Categories Section -->
+        <section class="section" id="categorias">
+            <h2>Categorías Populares</h2>
+            <div class="categories-grid">
+                <div class="category-card" onclick="filterProducts('tecnologia')">
+                    <div class="category-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <h3>Tecnología</h3>
+                    <p>Celulares, computadoras y accesorios</p>
+                </div>
+                <div class="category-card" onclick="filterProducts('electrodomesticos')">
+                    <div class="category-icon">
+                        <i class="fas fa-blender"></i>
+                    </div>
+                    <h3>Electrodomésticos</h3>
+                    <p>Todo para tu cocina y hogar</p>
+                </div>
+                <div class="category-card" onclick="filterProducts('perfumes')">
+                    <div class="category-icon">
+                        <i class="fas fa-spray-can-sparkles"></i>
+                    </div>
+                    <h3>Perfumes</h3>
+                    <p>Fragancias originales y exclusivas</p>
+                </div>
+                <div class="category-card" onclick="filterProducts('ropa')">
+                    <div class="category-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <h3>Ropa</h3>
+                    <p>Moda para todos los estilos</p>
+                </div>
+                <div class="category-card" onclick="filterProducts('juguetes')">
+                    <div class="category-icon">
+                        <i class="fas fa-puzzle-piece"></i>
+                    </div>
+                    <h3>Juguetes</h3>
+                    <p>Diversión para niños y grandes</p>
+                </div>
+                <div class="category-card" onclick="filterProducts('hogar')">
+                    <div class="category-icon">
+                        <i class="fas fa-couch"></i>
+                    </div>
+                    <h3>Hogar</h3>
+                    <p>Muebles, decoración y más</p>
+                </div>
+                <div class="category-card" onclick="filterProducts('deportes')">
+                    <div class="category-icon">
+                        <i class="fas fa-football-ball"></i>
+                    </div>
+                    <h3>Deportes</h3>
+                    <p>Equipamiento y ropa deportiva</p>
+                </div>
+                <div class="category-card" onclick="filterProducts('belleza')">
+                    <div class="category-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Belleza</h3>
+                    <p>Maquillaje, cuidado personal y más</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section class="section" id="productos">
+            <h2>Productos Destacados</h2>
+            <div class="products-grid" id="productsGrid">
+                <!-- Los productos se mostrarán dinámicamente -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>Carrito de Compras</h2>
+                <button class="close-cart" onclick="toggleCart()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div id="cartItems">
+                <div class="empty-cart">
+                    <i class="fas fa-shopping-cart" style="font-size: 3rem; margin-bottom: 1rem; color: #d1d5db;"></i>
+                    <p>Tu carrito está vacío</p>
+                </div>
+            </div>
+            
+            <div class="cart-total" id="cartTotal" style="display: none;">
+                <div class="total-amount">Total: $<span id="totalAmount">0</span></div>
+                <button class="checkout-btn" onclick="checkout()">
+                    Proceder al Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" id="contacto">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>Librecomercio</h3>
+                    <p>El marketplace donde encuentras todo lo que buscas, fácil y seguro.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <a href="#">Sobre Nosotros</a>
+                    <a href="#">Términos y Condiciones</a>
+                    <a href="#">Política de Privacidad</a>
+                    <a href="#">Preguntas Frecuentes</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <a href="#"><i class="fas fa-phone"></i> +56 9 1234 5678</a>
+                    <a href="#"><i class="fas fa-envelope"></i> contacto@librecomercio.cl</a>
+                    <a href="#"><i class="fas fa-map-marker-alt"></i> Santiago, Chile</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Síguenos</h3>
+                    <a href="#"><i class="fab fa-facebook"></i> Facebook</a>
+                    <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+                    <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Librecomercio. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
